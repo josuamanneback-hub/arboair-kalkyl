@@ -1,0 +1,168 @@
+<!--
+  ArboAir Vindfällen Kalkylsnurra — Embed Widget
+
+  ANVÄNDNING: Bädda in på valfri sida med en iframe:
+
+  <iframe src="https://arboair.com/kalkylsnurra-embed.html"
+          style="width:100%;max-width:760px;height:820px;border:none;"
+          title="ArboAir Vindfällen Kalkylsnurra"></iframe>
+
+  Eller kopiera hela <div id="aa-calc">...</div> + <style> + <script>
+  direkt in i er sida.
+-->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArboAir — Vindfällen Kalkylsnurra</title>
+<style>
+  #aa-calc { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1d2121; line-height: 1.6; max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  #aa-calc *, #aa-calc *::before, #aa-calc *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #aa-calc .aa-header { text-align: center; margin-bottom: 28px; }
+  #aa-calc .aa-logo { font-size: 2rem; font-weight: 800; color: #0b666e; letter-spacing: -0.5px; }
+  #aa-calc .aa-tagline { font-size: 1rem; color: #666; margin-top: 4px; }
+
+  #aa-calc .aa-slider-section { background: #fff; border-radius: 14px; padding: 20px 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 20px; text-align: center; }
+  #aa-calc .aa-slider-label { font-size: 0.85rem; color: #777; font-weight: 500; }
+  #aa-calc .aa-slider-value { font-size: 1.6rem; font-weight: 700; color: #0b666e; margin: 2px 0 10px; }
+  #aa-calc .aa-slider-value span { font-size: 0.95rem; font-weight: 500; color: #999; }
+
+  #aa-calc input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; outline: none; cursor: pointer; margin: 0; }
+  #aa-calc input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 4px; background: linear-gradient(to right, #0b666e, #ed8707); }
+  #aa-calc input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #0b666e; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); margin-top: -10px; }
+  #aa-calc input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, #0b666e, #ed8707); border: none; }
+  #aa-calc input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #0b666e; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  #aa-calc .aa-slider-range { display: flex; justify-content: space-between; font-size: 0.75rem; color: #aaa; margin-top: 6px; }
+
+  #aa-calc .aa-results { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  #aa-calc .aa-results h2 { font-size: 1.15rem; font-weight: 600; text-align: center; margin-bottom: 20px; }
+  #aa-calc .aa-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #eee; }
+  #aa-calc .aa-row:last-child { border-bottom: none; }
+  #aa-calc .aa-label { font-size: 0.95rem; color: #555; }
+  #aa-calc .aa-val { font-size: 1.2rem; font-weight: 700; color: #0b666e; }
+  #aa-calc .aa-val.aa-warn { color: #c66d00; }
+  #aa-calc .aa-total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 0; margin-top: 8px; border-top: 2px solid #0b666e; }
+  #aa-calc .aa-total .aa-label { font-weight: 700; font-size: 1rem; color: #1d2121; }
+  #aa-calc .aa-total .aa-val { font-size: 1.5rem; color: #0b666e; }
+
+  #aa-calc .aa-cta { text-align: center; margin-bottom: 20px; }
+  #aa-calc .aa-breakeven { background: rgba(11,102,110,0.08); border: 2px solid #0b666e; border-radius: 10px; padding: 16px 24px; font-size: 1.15rem; font-weight: 700; color: #0b666e; margin-bottom: 20px; display: inline-block; }
+  #aa-calc .aa-btn { display: inline-block; background: #ed8707; color: #fff; border: none; padding: 16px 44px; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+  #aa-calc .aa-btn:hover { background: #d17600; }
+
+  #aa-calc .aa-footer { text-align: center; padding: 12px 0; font-size: 0.75rem; color: #bbb; }
+
+  @media (max-width: 600px) {
+    #aa-calc { padding: 16px 12px; }
+    #aa-calc .aa-header { margin-bottom: 20px; }
+    #aa-calc .aa-logo { font-size: 1.6rem; }
+    #aa-calc .aa-tagline { font-size: 0.85rem; }
+    #aa-calc .aa-slider-section { padding: 16px 20px; }
+    #aa-calc .aa-slider-value { font-size: 1.3rem; margin: 2px 0 8px; }
+    #aa-calc .aa-results { padding: 16px; }
+    #aa-calc .aa-results h2 { font-size: 1rem; margin-bottom: 12px; }
+    #aa-calc .aa-row { flex-wrap: wrap; padding: 10px 0; }
+    #aa-calc .aa-label { font-size: 0.85rem; flex: 1 1 100%; margin-bottom: 2px; }
+    #aa-calc .aa-val { font-size: 1.1rem; }
+    #aa-calc .aa-total .aa-val { font-size: 1.3rem; }
+    #aa-calc .aa-breakeven { font-size: 1rem; padding: 12px 16px; }
+    #aa-calc .aa-btn { padding: 14px 32px; font-size: 1rem; width: 100%; }
+  }
+</style>
+</head>
+<body style="margin:0;background:transparent;">
+
+<div id="aa-calc">
+  <div class="aa-header">
+    <div class="aa-logo">ArboAir</div>
+    <div class="aa-tagline">Beräkna kostnaden av obehandlade vindfällen</div>
+  </div>
+
+  <div class="aa-slider-section">
+    <div class="aa-slider-label">Skogsareal</div>
+    <div class="aa-slider-value"><span id="aa-ha">100</span> <span>hektar</span></div>
+    <input type="range" id="aa-slider" min="10" max="5000" value="100" step="10">
+    <div class="aa-slider-range"><span>10 ha</span><span>5 000 ha</span></div>
+  </div>
+
+  <div class="aa-results">
+    <h2>Vad innebär det för dig?</h2>
+    <div class="aa-row">
+      <span class="aa-label">Värdeförlust (degradering 6 mån)</span>
+      <span class="aa-val" id="aa-degrad">—</span>
+    </div>
+    <div class="aa-row">
+      <span class="aa-label">Missat virke utan inventering</span>
+      <span class="aa-val" id="aa-missed">—</span>
+    </div>
+    <div class="aa-row">
+      <span class="aa-label">Barkborreskador (potentiell risk)</span>
+      <span class="aa-val aa-warn" id="aa-beetle">—</span>
+    </div>
+    <div class="aa-row">
+      <span class="aa-label">Potentiellt drabbad areal (barkborre)</span>
+      <span class="aa-val aa-warn" id="aa-beetle-area">—</span>
+    </div>
+    <div class="aa-total">
+      <span class="aa-label">Total potentiell förlust</span>
+      <span class="aa-val" id="aa-total">—</span>
+    </div>
+  </div>
+
+  <div class="aa-cta">
+    <div class="aa-breakeven" id="aa-roi"></div>
+    <br>
+    <a href="https://arboair.com/boka" target="_blank" class="aa-btn">Boka en demonstration</a>
+  </div>
+
+  <div class="aa-footer">
+    ArboAir — Flyganalys för skogsbruket. Uppskattningar baserade på branschsnitt.
+  </div>
+</div>
+
+<script>
+(function() {
+  var C = {
+    volPerHa: 5, price: 1000, skToFub: 0.83,
+    missedRatio: 0.40, decayK: 0.18,
+    beetleAreaRatio: 0.30, beetleDmgRatio: 0.30, standingVol: 150,
+    baseCost: 5950, baseHa: 100, extraCostPerHa: 59.5
+  };
+
+  function fmt(v) {
+    if (v >= 1000000) return (v / 1000000).toFixed(1).replace('.', ',') + ' Mkr';
+    return Math.round(v).toLocaleString('sv-SE') + ' kr';
+  }
+
+  function calc(ha) {
+    var V0 = ha * C.volPerHa * C.skToFub * C.price;
+    var foundWithout = V0 * (1 - C.missedRatio);
+    var degradLoss = foundWithout * (1 - Math.exp(-C.decayK * 6));
+    var missedValue = V0 * C.missedRatio;
+    var beetleArea = ha * C.beetleAreaRatio;
+    var beetleDmg = beetleArea * C.standingVol * C.skToFub * C.price * C.beetleDmgRatio;
+    var cost = ha <= C.baseHa ? C.baseCost : C.baseCost + (ha - C.baseHa) * C.extraCostPerHa;
+    var breakeven = cost / C.price;
+    return { degradLoss: degradLoss, missedValue: missedValue, beetleDmg: beetleDmg, beetleArea: beetleArea, breakeven: breakeven, total: degradLoss + missedValue + beetleDmg };
+  }
+
+  function update() {
+    var ha = parseInt(document.getElementById('aa-slider').value);
+    document.getElementById('aa-ha').textContent = ha.toLocaleString('sv-SE');
+    var r = calc(ha);
+    document.getElementById('aa-degrad').textContent = fmt(r.degradLoss);
+    document.getElementById('aa-missed').textContent = fmt(r.missedValue);
+    document.getElementById('aa-beetle').textContent = fmt(r.beetleDmg);
+    document.getElementById('aa-beetle-area').textContent = r.beetleArea.toLocaleString('sv-SE') + ' ha';
+    document.getElementById('aa-total').textContent = fmt(r.total);
+    document.getElementById('aa-roi').textContent = 'Analysen betalar sig om den hittar bara ' + Math.ceil(r.breakeven) + ' m\u00B3fub extra virke.';
+  }
+
+  document.getElementById('aa-slider').addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>
